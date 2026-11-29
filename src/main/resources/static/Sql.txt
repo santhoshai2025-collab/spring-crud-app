@@ -1,0 +1,38 @@
+Write a query to display all employees.
+
+Find all employees in the IT department.
+
+Retrieve employees whose salary is greater than 80,000.
+
+Find the maximum salary among all employees.
+
+Find the maximum salary per department.
+
+Find the employee(s) with the maximum salary in each department.
+
+Calculate the average salary of all employees.
+
+Count how many employees are in each department.
+
+Find employees whose salary is greater than their department’s average salary.
+
+Retrieve the top 2 highest salaries across all employees.
+
+Find the department with the highest average salary.
+
+Retrieve employees whose names start with ‘S’.
+
+Find employees with the second highest salary in each department.
+
+Show employees ordered by salary in descending order.
+
+Find employees who earn a salary between 50,000 and 150,000.
+
+Display the total salary expense per department.
+
+Find employees who belong to departments with more than 1 employee.
+
+Retrieve employees whose salary is equal to the minimum salary in their department.
+
+Find the difference between the highest and lowest salary in each department.
+
