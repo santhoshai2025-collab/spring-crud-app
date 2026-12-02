@@ -5,10 +5,13 @@ import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.entity.AppUser;
 import com.example.demo.repo.AppUserRepo;
+
+import jakarta.annotation.PostConstruct;
 
 // Note: no need to any of this method in controller since spring security will take of that automatically
 // when request hit, it first validate the username from this class, then only go to controller once the authenticate is success
@@ -17,6 +20,15 @@ public class CustomUserDetailsService  implements UserDetailsService {
 
     @Autowired
     private AppUserRepo appUserRepo;
+    
+    @Autowired
+    PasswordEncoder passwordEncoder;
+
+//    To check the encrypted pwd, spring will call this method automatically
+    @PostConstruct
+    public void test() { 
+        System.out.println(passwordEncoder.encode("admin123"));
+    }
 
     @Override
     public UserDetails loadUserByUsername(String username)
@@ -28,7 +40,8 @@ public class CustomUserDetailsService  implements UserDetailsService {
 
         return User.builder()
                 .username(appUser.getUsername())
-                .password("{noop}" + appUser.getPassword())
+                .password(appUser.getPassword())
+//                .password("{noop}" + appUser.getPassword())  --> noop is not needed now since we are adding encryption now
 //                .password(appUser.getPassword())   -> this will throw error since spring expect password should be encoded, thats why we use noop -> noop will compare the pwd as it is with db
                 .roles(appUser.getRole())
                 .build();
