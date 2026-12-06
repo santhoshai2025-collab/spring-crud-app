@@ -12,6 +12,7 @@ A REST API application built using Spring Boot, PostgreSQL, Docker and Azure Clo
 - Azure Container Apps Deployment
 - Spring Security
 - Basic Authentication
+  JWT Authentication
 - Role-Based Access Control (USER / ADMIN)
 - Database-backed Authentication
 - Environment-specific Configuration using Spring Profiles

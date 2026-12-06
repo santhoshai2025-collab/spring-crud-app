@@ -25,11 +25,19 @@ public class EmployeeController {
 	public EmployeeController(EmployeeService empService) {
 		this.empService = empService;
 	}
-
+//
+//	@PostMapping("/create")
+//	public Employee createEmployee(@RequestBody Employee emp) {
+//		System.out.println("Received: " + emp.getName() + " " + emp.getSalary());
+//		return empService.saveEmployee(emp);
+//	}
+	
 	@PostMapping("/create")
 	public Employee createEmployee(@RequestBody Employee emp) {
-		System.out.println("Received: " + emp.getName() + " " + emp.getSalary());
-		return empService.saveEmployee(emp);
+
+	    System.out.println("Controller Hit");
+
+	    return empService.saveEmployee(emp);
 	}
 
 	@GetMapping("/getAll")

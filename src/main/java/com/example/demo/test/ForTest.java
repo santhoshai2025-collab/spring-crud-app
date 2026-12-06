@@ -13,9 +13,11 @@ public class ForTest {
 	@Autowired
 	private JwtUtil jwtUtil;
 
+	
 	@PostConstruct
 	public void testJwt() {
-
-		System.out.println(jwtUtil.generateToken("admin"));
+		String token = jwtUtil.generateToken("admin");
+		System.out.println(token);
+		System.out.println(jwtUtil.extractUsername(token));
 	}
 }

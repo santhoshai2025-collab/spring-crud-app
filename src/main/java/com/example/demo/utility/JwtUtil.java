@@ -4,7 +4,6 @@ import org.springframework.stereotype.Component;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
-import jakarta.annotation.PostConstruct;
 
 @Component
 public class JwtUtil {
@@ -20,4 +19,18 @@ public class JwtUtil {
 	            .compact();
 	}
 	
+	
+	public String extractUsername(String token) {
+
+	    return Jwts.parser()
+	            .verifyWith(
+	                Keys.hmacShaKeyFor(
+	                    SECRET_KEY.getBytes()
+	                )
+	            )
+	            .build()
+	            .parseSignedClaims(token)
+	            .getPayload()
+	            .getSubject();
+	}
 }
