@@ -27,7 +27,8 @@ public class CustomUserDetailsService  implements UserDetailsService {
 //    To check the encrypted pwd, spring will call this method automatically
     @PostConstruct
     public void test() { 
-        System.out.println(passwordEncoder.encode("admin123"));
+        System.out.println("From Customer Service Admin pwd - " + passwordEncoder.encode("admin123"));
+        System.out.println("From Customer Service user pwd - " + passwordEncoder.encode("user123"));
     }
 
     @Override

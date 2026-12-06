@@ -20,44 +20,37 @@ public class SecurityConfig {
 
 	@Autowired
 	JwtFilter jwtFilter;
-	
-	
+
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-		http.csrf(csrf -> csrf.disable())
-				.authorizeHttpRequests(auth -> auth
-						.requestMatchers("/auth/login").permitAll()
+		http.csrf(csrf -> csrf.disable()).authorizeHttpRequests(auth -> auth.requestMatchers("/auth/login").permitAll()
 
-						.requestMatchers(HttpMethod.GET, "/api/v1/**").hasAnyRole("USER", "ADMIN")
+				.requestMatchers(HttpMethod.GET, "/api/v1/**").hasAnyRole("USER", "ADMIN")
 
-						.requestMatchers(HttpMethod.POST, "/api/v1/**").hasRole("ADMIN")
+				.requestMatchers(HttpMethod.POST, "/api/v1/**").hasRole("ADMIN")
 
-						.requestMatchers(HttpMethod.PUT, "/api/v1/**").hasRole("ADMIN")
+				.requestMatchers(HttpMethod.PUT, "/api/v1/**").hasRole("ADMIN")
 
-						.requestMatchers(HttpMethod.DELETE, "/api/v1/**").hasRole("ADMIN")
+				.requestMatchers(HttpMethod.DELETE, "/api/v1/**").hasRole("ADMIN")
 
-						.anyRequest().authenticated())
-				.addFilterBefore(
-			            jwtFilter,
-			            UsernamePasswordAuthenticationFilter.class)
-				.httpBasic(Customizer.withDefaults());
+				.anyRequest().authenticated()).addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+//				.httpBasic(Customizer.withDefaults()); // shifted to jwt from basic auth hence its not needed
 
 		return http.build();
 	}
-	
+
 	@Bean
 	public PasswordEncoder passwordEncoder() {
-	    return new BCryptPasswordEncoder();
+		return new BCryptPasswordEncoder(); //BCrypt uses a Salt - each time generate different hash for same pwd - does not matter what hash we save in db, still it can work with the newly generate one
 	}
 
 	/*
-	 * Note:  if the UserDetailsService added then Spring Security will
-	 * ignore the following:
-	 * spring.security.user.name=${SEC_USER} 
+	 * Note: if the UserDetailsService added then Spring Security will ignore the
+	 * following: spring.security.user.name=${SEC_USER}
 	 * spring.security.user.password=${SEC_PWD}
-	 */	
-	
+	 */
+
 //	@Bean
 //	public UserDetailsService userDetailsService() {
 //
