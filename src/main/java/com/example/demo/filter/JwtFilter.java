@@ -56,7 +56,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
 			SecurityContextHolder
 			        .getContext()
-			        .setAuthentication(authToken);
+			        .setAuthentication(authToken);//) stores the authenticated user and authorities in Spring Security's Security Context.
 			
 			System.out.println(userDetails.getUsername());
 
